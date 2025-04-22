@@ -38,7 +38,7 @@ There are several special folders:
 * `common` is generally used to include provided files, especially if they are used in multiple projects. 
 
 Files that are shared between multiple projects/folders should either be:
-1. Linked via **symbolic** links (not hard links, which can cause duplication when copying repos).  Use `ln -s`!
+1. Linked via **symbolic** links (not hard links, which can cause duplication when copying repos).  Use `ln -s`, like `ln -s ../common/file.ext  file.ext` !
 2. Referenc in dependencies via relative directories  (ex: `../otherfolder/shared.sv`).  This approach doesn't work well with code linting tools and referenced modules may be shown as missing in the `Problems` tab.
 3. Explicit copies of files.  
 
