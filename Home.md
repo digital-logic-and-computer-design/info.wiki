@@ -5,5 +5,5 @@ This is an overview of the Digital Logic Dev Container.  It houses:
 
 # Resources 
 
-* Files and Folders
+* [[Files & Folders]]:  An overview of how the folders/files are used to build projects.
 
