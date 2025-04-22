@@ -46,8 +46,31 @@ Files that are shared between multiple projects/folders should either be:
 
 ## Tasks
 
-[Tasks in VS Code](https://code.visualstudio.com/docs/debugtest/tasks) represent either an editor command or a mechanism to interact with external tools needed for development.  The Dev Container uses tasks to simplify access to building projects. 
+[Tasks in VS Code](https://code.visualstudio.com/docs/debugtest/tasks) represent either:
+1. An editor command, like opening a specific file; or
+2. A mechanism to interact with external tools needed for development, like for building a project or running a simulator.  
+
+The Dev Container uses tasks to simplify access to building projects and includes an extension to make tasks easy to access and run.
 
 ## `dependencies.mk` 
 
-Each folder can contain a `dependencies.mk` which specifies the tasks that can be run for the projects represented in that folder. 
+Each folder can contain a `dependencies.mk`, which specifies the tasks that can be run for the projects represented in that folder. Many tasks  describe a product to build or run and the files that it depends on.
+
+Dependencies typically follow the form:
+```
+# label="..."  ...
+products/thing.extension:  LIST OF FILEs
+```
+
+The comment preceding the product rule indicates the label to be used for the task.  If such a comment is omitted, a default name will be used.  The thing to the left of the `:` is the product to be built.  The extension name will be used to designate how to build it.  Most `dependencies.mk` files have comments at the beginning that list the types of products that are supported.  To the right of the `:` is a list of **ALL** files needed to build the product.   An end-of-line continuation can be indicated with a `\` to separate the files on multiple lines.  For example:
+```
+# label="1.05 ice40 Bitstream"
+products/simple_comb.bin: \
+	simple_comb.sv \
+	top.sv \
+	ledandkey.sv \
+	pins.pcf
+
+```
+This will create a task labelled `1.05 ice40 Bitstream`.  The extension `.bin` is used by the tools to indicate it should build an iCE40 bitstream for programming.  It will be named `simple_comb.bin` and placed in the `products` folder (to slightly hide and separate the generated files form the source files).  It depends on three SystemVerilog files (the `.sv` files) and `pins.pcf`.  The `.pcf` file is a "pin configuration file" and controls how pins on the device correspond to signals used in the top module.  
+
