@@ -74,3 +74,4 @@ products/simple_comb.bin: \
 ```
 This will create a task labelled `1.05 ice40 Bitstream`.  The extension `.bin` is used by the tools to indicate it should build an iCE40 bitstream for programming.  It will be named `simple_comb.bin` and placed in the `products` folder (to slightly hide and separate the generated files form the source files).  It depends on three SystemVerilog files (the `.sv` files) and `pins.pcf`.  The `.pcf` file is a "pin configuration file" and controls how pins on the device correspond to signals used in the top module.  
 
+After any updates to tasks the `Refresh Tasks` task can be used to update the list of tasks shown in VSCode. 
